@@ -137,6 +137,7 @@ idf_component_register(
     PRIV_REQUIRES
         eh_agent
         espressif__arduino-esp32
+        espressif__network_provisioning
         joltwallet__littlefs
         driver
         efuse
