@@ -159,5 +159,9 @@ idf_component_register(
     EMBED_FILES ${embed_files})
 
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
-    target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-format-truncation)
+    target_compile_options(${COMPONENT_LIB} PRIVATE
+        -Wno-format-truncation
+        -Wno-error
+        $<$<COMPILE_LANGUAGE:CXX>:-Wno-overloaded-virtual>
+        $<$<COMPILE_LANGUAGE:CXX>:-Wno-dangling-reference>)
 endif()
