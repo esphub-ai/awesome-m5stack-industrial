@@ -81,6 +81,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     file(GLOB_RECURSE mooncake_sources "${mooncake_SOURCE_DIR}/src/*.c" "${mooncake_SOURCE_DIR}/src/*.cpp")
     file(GLOB_RECURSE encoder_sources "${esp32encoder_SOURCE_DIR}/src/*.c" "${esp32encoder_SOURCE_DIR}/src/*.cpp")
     file(GLOB_RECURSE psychic_sources "${psychichttp_SOURCE_DIR}/src/*.c" "${psychichttp_SOURCE_DIR}/src/*.cpp")
+    list(REMOVE_ITEM psychic_sources "${psychichttp_SOURCE_DIR}/src/async_worker.cpp")
 
     set(lgfx_root "${lovyangfx_SOURCE_DIR}")
     set(lgfx_sources
