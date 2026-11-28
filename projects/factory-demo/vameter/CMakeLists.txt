@@ -118,6 +118,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
         PROPERTIES COMPILE_DEFINITIONS "app_main=vameter_factory_main")
 
     set(includes
+        "${CMAKE_CURRENT_LIST_DIR}/compat"
         "${demo_dir}"
         "${app_dir}"
         "${smooth_ui_toolkit_SOURCE_DIR}/src"
