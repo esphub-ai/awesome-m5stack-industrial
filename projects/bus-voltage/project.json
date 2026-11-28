@@ -5,5 +5,9 @@
   "boards": [
     "m5stack/vameter"
   ],
-  "upstream": "https://github.com/m5stack/VAMeter-Firmware/blob/5e8f847bbc771da2d354be7472c6345acb5655ac/platforms/vameter/main/hal_vameter/components/hal_power_monitor.cpp"
+  "upstream": "https://github.com/m5stack/VAMeter-Firmware/blob/5e8f847bbc771da2d354be7472c6345acb5655ac/platforms/vameter/main/hal_vameter/components/hal_power_monitor.cpp",
+  "tags": [
+    "example"
+  ],
+  "author_id": "m5stack"
 }
