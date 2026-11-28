@@ -1,0 +1,3 @@
+dependencies:
+  espressif/arduino-esp32: "==3.3.13"
+  joltwallet/littlefs: "^1.22.1"
