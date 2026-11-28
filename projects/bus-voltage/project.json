@@ -1,0 +1,9 @@
+{
+  "id": "c38b75c9-5eda-4800-8b12-2a0e422ed820",
+  "name": "VAMeter Bus Voltage",
+  "description": "Read the onboard INA226 bus voltage and display volts twice per second. Change the sampling interval or add a voltage history view.",
+  "boards": [
+    "m5stack/vameter"
+  ],
+  "upstream": "https://github.com/m5stack/VAMeter-Firmware/blob/5e8f847bbc771da2d354be7472c6345acb5655ac/platforms/vameter/main/hal_vameter/components/hal_power_monitor.cpp"
+}

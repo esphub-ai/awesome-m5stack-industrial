@@ -1,0 +1,9 @@
+{
+  "id": "5c5d06ad-58ba-497f-9086-f4c8c52c0a26",
+  "name": "PowerHub Blink",
+  "description": "Blink the onboard LEDs white and black at half-second intervals. Change the brightness or colors.",
+  "boards": [
+    "m5stack/powerhub"
+  ],
+  "upstream": "https://docs.m5stack.com/en/arduino/powerhub/program"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "1591e6ea-a913-420c-98d0-1ffe2b2fdece",
+  "name": "DinMeter Hello Display",
+  "description": "Draw positioned text on the LCD and print the greeting over serial. Adjust the cursor coordinates to change the layout.",
+  "boards": [
+    "m5stack/dinmeter"
+  ],
+  "upstream": "https://docs.m5stack.com/en/arduino/m5dinmeter/program"
+}
