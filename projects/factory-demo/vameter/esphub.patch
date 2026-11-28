@@ -1,3 +1,16 @@
+diff --git a/app/apps/utils/qrcode/qrcode.cpp b/app/apps/utils/qrcode/qrcode.cpp
+index c58f3eb..ff400d7 100644
+--- a/app/apps/utils/qrcode/qrcode.cpp
++++ b/app/apps/utils/qrcode/qrcode.cpp
+@@ -7,6 +7,8 @@
+ #include "qrcode.h"
+ #include "qrcodegen/qrcodegen.hpp"
+ #include "../../../hal/hal.h"
++#undef LOW
++#undef HIGH
+ #include <mooncake.h>
+ #include "spdlog/spdlog.h"
+ #include <smooth_ui_toolkit.h>
 diff --git a/platforms/vameter/main/hal_vameter/components/hal_nvs.cpp b/platforms/vameter/main/hal_vameter/components/hal_nvs.cpp
 index eac4efb..e047c5b 100644
 --- a/platforms/vameter/main/hal_vameter/components/hal_nvs.cpp
