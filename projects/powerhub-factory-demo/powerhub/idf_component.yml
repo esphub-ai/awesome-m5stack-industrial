@@ -1,0 +1,6 @@
+dependencies:
+  espressif/arduino-esp32: "==3.3.13"
+  esp32async/asynctcp: "==3.4.4"
+  esp32async/espasyncwebserver: "==3.7.8"
+  bblanchon/arduinojson: "==7.4.2"
+  joltwallet/littlefs: "^1.22.1"

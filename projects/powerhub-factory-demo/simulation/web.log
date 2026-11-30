@@ -1,0 +1,7 @@
+127.0.0.1 - - [30/Nov/2026 20:16:24] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 20:16:25] "GET /api/v1/get_config HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 20:16:25] "GET /api/v1/get_wifi_list HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 20:16:26] "POST /api/v1/set_config HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 20:16:26] "GET /api/v1/get_token HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 20:16:26] "GET /api/v1/start_poster HTTP/1.1" 200 -
+PASS: original gzip page, Wi-Fi scan, setup save, poster start, pending token state.
