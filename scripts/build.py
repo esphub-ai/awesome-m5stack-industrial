@@ -52,6 +52,7 @@ BOARDS = {
         "m5_board_id": 9,
     },
     "m5stack/vameter": {
+        "boot_key_gpio": 2,
         "soc": "esp32s3",
         "flash_mb": 8,
         "flash_bus": "quad",
@@ -240,6 +241,8 @@ def build_project(
         f"-DEH_PROJECT_DIR={project_dir.resolve()}",
         f"-DEH_APP_NAME={slug}",
     ]
+    if "boot_key_gpio" in board:
+        options.append(f"-DEH_BOOT_KEY={board['boot_key_gpio']}")
     if "m5_board_id" in board:
         options.append(f"-DEH_M5_BOARD_ID={board['m5_board_id']}")
 
