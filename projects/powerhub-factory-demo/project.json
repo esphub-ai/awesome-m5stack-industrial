@@ -1,0 +1,22 @@
+{
+  "id": "10aaf17f-f4e4-4f07-a65f-a762706df15e",
+  "name": "PowerHub Factory Demo",
+  "description": "M5Stack PowerHub's original UserDemo with local web and BluFi setup, EzData monitoring, and remote control of power outputs.",
+  "boards": [
+    "m5stack/powerhub"
+  ],
+  "upstream": "https://github.com/m5stack/M5PowerHub-UserDemo/tree/b85316bd10e3ab676371f5af24bdef5f8c00d309/powerhub",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "m5stack",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/setup-status.png"
+    }
+  ]
+}

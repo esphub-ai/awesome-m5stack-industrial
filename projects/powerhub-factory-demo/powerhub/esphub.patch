@@ -1,0 +1,249 @@
+diff --git a/powerhub/app/apps/app_ezdata/app_ezdata.cpp b/powerhub/app/apps/app_ezdata/app_ezdata.cpp
+index a491d78..893cfa8 100644
+--- a/powerhub/app/apps/app_ezdata/app_ezdata.cpp
++++ b/powerhub/app/apps/app_ezdata/app_ezdata.cpp
+@@ -67,12 +67,7 @@ AppEzdata::AppEzdata()
+ void AppEzdata::onCreate()
+ {
+     mclog::tagInfo(getAppInfo().name, "on create");
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ret = nvs_flash_init();
+-    }
+-    ESP_ERROR_CHECK(ret);
++    ESP_ERROR_CHECK(nvs_flash_init());
+     // 打开自己
+     open();
+ }
+@@ -89,6 +84,10 @@ void AppEzdata::onOpen()
+         GetHAL()->start_ap_server();
+         GetHAL()->start_blufi_server();
+         ap_closed = false;
++        const auto config = GetHAL()->getConfig();
++        if (config.start_poster.empty() && !config.wifi_ssid.empty()) {
++            GetHAL()->start_poster_server(true);
++        }
+     }
+ }
+ 
+diff --git a/powerhub/main/hal/components/hal_poster.cpp b/powerhub/main/hal/components/hal_poster.cpp
+index 71f9d23..2fbf015 100644
+--- a/powerhub/main/hal/components/hal_poster.cpp
++++ b/powerhub/main/hal/components/hal_poster.cpp
+@@ -32,8 +32,7 @@ void HalEsp32::start_poster_server(bool internal_call)
+         mclog::tagInfo(_tag, "set wifi mode to WIFI_STA");
+     }
+ 
+-    mclog::tagInfo(_tag, "try connect wifi: \nssid:{}\npass:{}", config.wifi_ssid.c_str(),
+-                   config.wifi_password.c_str());
++    mclog::tagInfo(_tag, "try connect wifi: {}", config.wifi_ssid.c_str());
+ 
+     // 创建单独的任务处理WiFi连接和WebSocket初始化
+     xTaskCreate(
+@@ -117,7 +116,17 @@ void HalEsp32::start_ap_server()
+     load_poster_apis(*_server);
+ 
+     // Set file system support
+-    _server->serveStatic("/", LittleFS, "/").setDefaultFile("index.html");
++    // Serve the embedded original page. Keep LittleFS configuration off the static routes.
++    const auto servePage = [](AsyncWebServerRequest* request) {
++        extern const uint8_t index_html_gz_start[] asm("_binary_index_html_gz_start");
++        extern const uint8_t index_html_gz_end[] asm("_binary_index_html_gz_end");
++        auto* response = request->beginResponse_P(200, "text/html", index_html_gz_start,
++                                                  index_html_gz_end - index_html_gz_start);
++        response->addHeader("Content-Encoding", "gzip");
++        request->send(response);
++    };
++    _server->on("/", HTTP_GET, servePage);
++    _server->on("/index.html", HTTP_GET, servePage);
+     _server->onNotFound([](AsyncWebServerRequest* request) { request->send(LittleFS, "/404.html"); });
+ 
+     // Start server
+diff --git a/powerhub/main/hal/hal_esp32.cpp b/powerhub/main/hal/hal_esp32.cpp
+index 6a6c90d..a2e6cf0 100644
+--- a/powerhub/main/hal/hal_esp32.cpp
++++ b/powerhub/main/hal/hal_esp32.cpp
+@@ -11,6 +11,13 @@
+ #include <cstdint>
+ #include "apps/utils/math/math.h"
+ #include <LittleFS.h>
++#include "eh_agent.h"
++#include <algorithm>
++#include <array>
++#include <esp_partition.h>
++
++extern const uint8_t config_json_start[] asm("_binary_config_json_start");
++extern const uint8_t config_json_end[] asm("_binary_config_json_end");
+ #include <ArduinoJson.h>
+ #include <FS.h>
+ #include <WiFi.h>
+@@ -421,10 +428,28 @@ HalEsp32::Config_t HalEsp32::getDefaultConfig()
+     return ret;
+ }
+ 
++static bool data_partition_is_erased()
++{
++    const auto* partition = esp_partition_find_first(
++        ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_LITTLEFS, "data");
++    if (!partition) return false;
++
++    std::array<uint8_t, 1024> buffer;
++    for (size_t offset = 0; offset < partition->size; offset += buffer.size()) {
++        const auto size = std::min<size_t>(buffer.size(), partition->size - offset);
++        if (esp_partition_read(partition, offset, buffer.data(), size) != ESP_OK ||
++            !std::all_of(buffer.begin(), buffer.begin() + size, [](uint8_t byte) { return byte == 0xff; })) {
++            return false;
++        }
++    }
++    return true;
++}
++
+ void HalEsp32::config_init()
+ {
+     // File system
+-    if (!LittleFS.begin(true)) {
++    if (!LittleFS.begin(false, "/littlefs", 10, "data") &&
++        !(data_partition_is_erased() && LittleFS.begin(true, "/littlefs", 10, "data"))) {
+         while (1) {
+             mclog::info("file system init failed");
+             delay(1000);
+@@ -435,14 +460,29 @@ void HalEsp32::config_init()
+ 
+     // Check exist
+     if (!LittleFS.exists(_config_file_path)) {
+-        // Default config
+-        setConfig(_data.config);
++        // Install the factory defaults without replacing an existing configuration.
++        const auto size = config_json_end - config_json_start;
++        auto file = LittleFS.open("/config.tmp", "w");
++        ESP_ERROR_CHECK(file && file.write(config_json_start, size) == size ? ESP_OK : ESP_FAIL);
++        file.close();
++        ESP_ERROR_CHECK(LittleFS.rename("/config.tmp", _config_file_path) ? ESP_OK : ESP_FAIL);
+     } else {
+         mclog::info("{} already exsit", _config_file_path);
+     }
+ 
+     // Sync config
+-    getConfig();
++    auto config = getConfig();
++    // PowerHub stores one network. Seed an unconfigured device with EspHub's first entry.
++    if (config.wifi_ssid.empty()) {
++        eh_wifi_config_t network{};
++        if (eh_wifi_list(&network, 1) > 0) {
++            config.wifi_ssid = network.ssid;
++            config.wifi_password = network.password;
++            setConfig(config);
++            _data.config = config;
++        }
++        explicit_bzero(&network, sizeof(network));
++    }
+ 
+     printConfig();
+ }
+@@ -451,7 +491,6 @@ void HalEsp32::printConfig()
+ {
+     mclog::info("\nconfig:\n----------------------");
+     printf("wifi ssid: %s\n", _data.config.wifi_ssid.c_str());
+-    printf("wifi pass: %s\n", _data.config.wifi_password.c_str());
+     printf("start poster: %s\n", _data.config.start_poster.c_str());
+     printf("nickname: %s\n", _data.config.nickname.c_str());
+     printf("post interval: %d\n", _data.config.post_interval);
+@@ -480,5 +519,5 @@ uint8_t HalEsp32::getStationNum()
+ 
+ bool HalEsp32::isConfigWifi()
+ {
+-    return _data.config.wifi_ssid.length() > 0 && _data.config.wifi_password.length() > 0;
++    return !_data.config.wifi_ssid.empty();
+ }
+\ No newline at end of file
+diff --git a/powerhub/main/hal/utils/blufi/blufi_main.cpp b/powerhub/main/hal/utils/blufi/blufi_main.cpp
+index c2a512f..1077873 100755
+--- a/powerhub/main/hal/utils/blufi/blufi_main.cpp
++++ b/powerhub/main/hal/utils/blufi/blufi_main.cpp
+@@ -1,5 +1,6 @@
+ 
+ #include "blufi.h"
++#include "eh_agent.h"
+ #include "hal/hal.h"
+ 
+ static wifi_config_t sta_config;
+@@ -223,7 +224,8 @@ void initialise_wifi(void)
+ {
+     ESP_ERROR_CHECK(esp_netif_init());
+     wifi_event_group = xEventGroupCreate();
+-    ESP_ERROR_CHECK(esp_event_loop_create_default());
++    const auto event_loop = esp_event_loop_create_default();
++    if (event_loop != ESP_ERR_INVALID_STATE) ESP_ERROR_CHECK(event_loop);
+     esp_netif_t *sta_netif = esp_netif_create_default_wifi_sta();
+     assert(sta_netif);
+     esp_netif_t *ap_netif = esp_netif_create_default_wifi_ap();
+@@ -288,6 +290,9 @@ void example_event_callback(esp_blufi_cb_event_t event, esp_blufi_cb_param_t *pa
+ 
+             cfg.start_poster = "yes";
+             GetHAL()->setConfig(cfg);
++            if (!cfg.wifi_ssid.empty()) {
++                ESP_ERROR_CHECK_WITHOUT_ABORT(eh_wifi_add(cfg.wifi_ssid.c_str(), cfg.wifi_password.c_str(), false));
++            }
+             break;
+         // case ESP_BLUFI_EVENT_REQ_DISCONNECT_FROM_AP:
+         //     BLUFI_INFO("BLUFI request wifi disconnect from AP");
+@@ -358,9 +363,7 @@ void example_event_callback(esp_blufi_cb_event_t event, esp_blufi_cb_param_t *pa
+             sta_config.sta.password[param->sta_passwd.passwd_len] = '\0';
+             sta_config.sta.threshold.authmode                     = WIFI_SCAN_AUTH_MODE_THRESHOLD;
+             esp_wifi_set_config(WIFI_IF_STA, &sta_config);
+-            BLUFI_INFO("Recv STA PASSWORD %s", sta_config.sta.password);
+             cfg.wifi_password = std::string(reinterpret_cast<const char *>(sta_config.sta.password));
+-            BLUFI_INFO("CFG STA PASSWORD %s", cfg.wifi_password.c_str());
+             break;
+         // case ESP_BLUFI_EVENT_RECV_SOFTAP_SSID:
+         //     if (param->softap_ssid.ssid_len >= sizeof(ap_config.ap.ssid) / sizeof(ap_config.ap.ssid[0])) {
+diff --git a/powerhub/main/hal/utils/system/api_system.cpp b/powerhub/main/hal/utils/system/api_system.cpp
+index a67db5d..235c75f 100644
+--- a/powerhub/main/hal/utils/system/api_system.cpp
++++ b/powerhub/main/hal/utils/system/api_system.cpp
+@@ -7,6 +7,8 @@
+ #include <mooncake_log.h>
+ #include "Arduino.h"
+ #include "api_system.h"
++#include "eh_agent.h"
++#include <ArduinoJson.h>
+ #include "hal/hal.h"
+ #include <SPI.h>
+ #include <SD.h>
+@@ -51,7 +53,17 @@ void getToken(AsyncWebServerRequest *request)
+ 
+ void getConfig(AsyncWebServerRequest *request)
+ {
+-    request->send(LittleFS, "/config.json");
++    auto file = LittleFS.open("/config.json", "r");
++    JsonDocument config;
++    if (!file || deserializeJson(config, file)) {
++        request->send(500, "application/json", "{\"msg\":\"config unavailable\"}");
++        return;
++    }
++    // This endpoint is served on the open setup AP.
++    config["wifiPass"] = "";
++    String body;
++    serializeJson(config, body);
++    request->send(200, "application/json", body);
+ }
+ 
+ void resetConfig(AsyncWebServerRequest *request)
+@@ -90,8 +102,15 @@ void setConfig(AsyncWebServerRequest *request, JsonVariant &json)
+         return;
+     }
+ 
+-    // Store
++    // A blank password on the same SSID can be the redacted value from get_config.
++    const auto saved = hal::Get()->getConfig();
++    if (config.wifi_ssid == saved.wifi_ssid && config.wifi_password.empty()) {
++        config.wifi_password = saved.wifi_password;
++    }
+     hal::Get()->setConfig(config);
++    if (!config.wifi_ssid.empty()) {
++        ESP_ERROR_CHECK_WITHOUT_ABORT(eh_wifi_add(config.wifi_ssid.c_str(), config.wifi_password.c_str(), false));
++    }
+     request->send(200, "application/json", "{\"msg\":\"ok\"}");
+ }
+ 

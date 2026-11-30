@@ -1,0 +1,3 @@
+dependencies:
+  powerhub:
+    path: "${EH_PROJECT_DIR}/powerhub"

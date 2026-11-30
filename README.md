@@ -16,6 +16,7 @@ EspHub projects and firmware examples for the **M5Stack Industrial** series (`m5
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
 | `factory-demo` | VAMeter Factory Demo | `m5stack/vameter` | `c38b75c9-5eda-4800-8b12-2a0e422ed820` |
+| `powerhub-factory-demo` | PowerHub Factory Demo | `m5stack/powerhub` | `10aaf17f-f4e4-4f07-a65f-a762706df15e` |
 
 ## Local Validation & Build
 
