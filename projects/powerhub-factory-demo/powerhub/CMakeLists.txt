@@ -49,7 +49,7 @@ idf_component_register(
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error)
 
-    # AsyncWebServer includes Arduino WiFi.h, which exposes Wi-Fi and provisioning headers.
-    idf_component_get_property(webserver esp32async__espasyncwebserver COMPONENT_LIB)
-    target_link_libraries(${webserver} PRIVATE idf::esp_wifi idf::espressif__network_provisioning)
+    # Arduino WiFi.h exposes Wi-Fi and provisioning headers to its consumers.
+    idf_component_get_property(arduino espressif__arduino-esp32 COMPONENT_LIB)
+    target_link_libraries(${arduino} INTERFACE idf::esp_wifi idf::espressif__network_provisioning)
 endif()

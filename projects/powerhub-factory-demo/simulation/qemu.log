@@ -1,0 +1,226 @@
+Adding SPI flash device
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x4 (SPI_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x14f0
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2ef0
+entry 0x403c8924
+I (26) boot: ESP-IDF v5.5.4 2nd stage bootloader
+I (27) boot: compile time Nov 30 2026 20:24:02
+I (27) boot: Multicore bootloader
+I (30) boot: chip revision: v0.3
+I (31) boot: efuse block revision: v0.0
+I (32) boot.esp32s3: Boot SPI Speed : 80MHz
+I (32) boot.esp32s3: SPI Mode       : SLOW READ
+I (32) boot.esp32s3: SPI Flash Size : 16MB
+I (34) boot: Enabling RNG early entropy source...
+I (37) boot: Partition Table:
+I (37) boot: ## Label            Usage          Type ST Offset   Length
+I (38) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (39) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (39) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (40) boot:  3 launcher_a       OTA app          00 10 00020000 00100000
+I (40) boot:  4 launcher_b       OTA app          00 11 00120000 00100000
+I (41) boot:  5 app              OTA app          00 12 00220000 00800000
+I (41) boot:  6 data             Unknown data     01 83 00a20000 005e0000
+I (42) boot: End of partition table
+I (48) esp_image: segment 0: paddr=00220020 vaddr=3c140020 size=899fch (563708) map
+I (174) esp_image: segment 1: paddr=002a9a24 vaddr=3fc9d000 size=056fch ( 22268) load
+I (176) esp_image: segment 2: paddr=002af128 vaddr=40374000 size=00ef0h (  3824) load
+I (177) esp_image: segment 3: paddr=002b0020 vaddr=42000020 size=1338c0h (1259712) map
+I (418) esp_image: segment 4: paddr=003e38e8 vaddr=40374ef0 size=18098h ( 98456) load
+I (439) esp_image: segment 5: paddr=003fb988 vaddr=50000000 size=00020h (    32) load
+I (441) boot: Loaded app from partition at offset 0x220000
+I (441) boot: Disabling RNG early entropy source...
+W (907) rtcinit: o_code calibration fail
+
+I (456) cpu_start: Multicore app
+I (466) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (467) cpu_start: Pro cpu start user code
+I (467) cpu_start: cpu freq: 160000000 Hz
+I (467) app_init: Application information:
+I (467) app_init: Project name:     powerhub-factory-demo
+I (467) app_init: App version:      0.0.0-dev
+I (467) app_init: Compile time:     Nov 30 2026 20:24:51
+I (467) app_init: ELF file SHA256:  3a4f4135ed8fe14d...
+I (467) app_init: ESP-IDF:          v5.5.4
+I (467) efuse_init: Min chip rev:     v0.0
+I (467) efuse_init: Max chip rev:     v0.99
+I (467) efuse_init: Chip rev:         v0.3
+I (467) heap_init: Initializing. RAM available for dynamic allocation:
+I (467) heap_init: At 3FCAB8C8 len 0003DE48 (247 KiB): RAM
+I (467) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (468) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (468) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (470) spi_flash: detected chip: issi
+I (470) spi_flash: flash io: dio
+[1970-01-01 00:00:00.025] [warn] [hal] getting null hal, auto inject base
+I (473) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (473) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (474) coexist: coex firmware version: 093e3d2
+I (474) coexist: coexist rom version e7ae62f
+I (476) main_task: Started on CPU0
+I (483) main_task: Calling app_main()
+I (505) esphub: agent start: powerhub-factory-demo 0.0.0-dev role=app boot_id=de4f0c4a901621233b1ba50b6886d342
+[1970-01-01 00:00:00.071] [info] [app] init
+[1970-01-01 00:00:00.072] [info] [app] hal injection
+[1970-01-01 00:00:00.073] [info] [hal] injecting hal type: PowerHub
+[1970-01-01 00:00:00.073] [info] [hal] invoke init
+[1970-01-01 00:00:00.574] [info] [hal] esp32 init
+[1970-01-01 00:00:00.574] [info] [hal] i2c init
+I (1014) i2c_bus: i2c0 bus inited
+[1970-01-01 00:00:00.579] [info] [hal] i2c scan
+scan i2c device
+
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+
+00: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+10: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+20: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+30: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+40: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+50: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+60: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+70: UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU UU
+
+scan i2c device finished
+E (8428) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1970-01-01 00:00:07.995] [info] [hal] Fireware Version: 0x00
+E (9429) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (9433) esp_littlefs: ./managed_components/joltwallet__littlefs/src/littlefs/lfs.c:1383:error: Corrupted dir pair at {0x0, 0x1}
+
+E (9433) esp_littlefs: mount failed,  (-84)
+E (9434) esp_littlefs: Failed to initialize LittleFS
+[  9930][E][LittleFS.cpp:79] begin(): Mounting LittleFS failed! Error: -1
+E (10954) esp_littlefs: ./managed_components/joltwallet__littlefs/src/littlefs/lfs.c:1383:error: Corrupted dir pair at {0x0, 0x1}
+
+E (10954) esp_littlefs: mount failed,  (-84)
+E (10954) esp_littlefs: Failed to initialize LittleFS
+[1999-11-30 03:06:24.539] [info] config init
+[1999-11-30 03:06:24.575] [info]
+config:
+----------------------
+wifi ssid:
+start poster:
+nickname: PowerHub
+post interval: 5
+time zone: GMT+0
+usb: 0
+uart: 0
+rs485can: 0
+i2c: 0
+timer mode: 1
+time of on: 0
+time of off: 0
+N: 0
+timer is done: 1
+----------------------
+E (12016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (13016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (14016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (15016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (16016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (17016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (18016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (19016) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:32.587] [info] [hal] PowerControl[0]: true
+E (20017) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:33.588] [info] [hal] PowerControl[1]: true
+E (21018) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:34.589] [info] [hal] PowerControl[2]: true
+E (22019) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:35.590] [info] [hal] PowerControl[3]: true
+E (23021) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:36.592] [info] [hal] PowerControl[4]: true
+E (24022) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:37.594] [info] [hal] PowerControl[5]: true
+E (25023) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:38.595] [info] [hal] PowerControl[6]: true
+E (26024) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (27024) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (28024) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:41.596] [info] [hal] hal injected
+
+ _____ _____ _____ _____ _____ _____ _____ _____
+|     |     |     |   | |     |  _  |  |  |   __|
+| | | |  |  |  |  | | | |   --|     |    -|   __|
+|_|_|_|_____|_____|_|___|_____|__|__|__|__|_____|
+
+- @author Forairaaaaa
+- @version 2.0.0
+- @build at 20:32:16 Nov 30 2026
+
+[1999-11-30 03:06:41.598] [info] [AppLauncher] on create
+[1999-11-30 03:06:41.599] [info] [AppLauncher] on open
+[1999-11-30 03:06:41.599] [info] [AppView] on create
+[1999-11-30 03:06:41.600] [info] [AppView] on open
+E (29029) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (30029) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+[1999-11-30 03:06:43.601] [info] [AppSetting] on create
+[1999-11-30 03:06:43.602] [info] [AppEzdata] on create
+[1999-11-30 03:06:43.602] [info] [AppEzdata] on open
+[1999-11-30 03:06:43.603] [info] flash task stack left: 3572 bytes
+[1999-11-30 03:06:43.810] [info] [poster] start ap server
+I (30243) pp: pp rom version: e7ae62f
+I (30244) net80211: net80211 rom version: e7ae62f
+I (30250) wifi:wifi driver task: 3fcb783c, prio:23, stack:6656, core=0
+I (30275) wifi:wifi firmware version: 0947e8b
+I (30275) wifi:wifi certification version: v7.0
+I (30275) wifi:config NVS flash: enabled
+I (30276) wifi:config nano formatting: disabled
+I (30276) wifi:Init data frame dynamic rx buffer num: 32
+I (30277) wifi:Init static rx mgmt buffer num: 5
+I (30277) wifi:Init management short buffer num: 32
+I (30277) wifi:Init dynamic tx buffer num: 32
+I (30278) wifi:Init static tx FG buffer num: 2
+I (30279) wifi:Init static rx buffer size: 1600
+I (30279) wifi:Init static rx buffer num: 4
+I (30279) wifi:Init dynamic rx buffer num: 32
+I (30282) wifi_init: rx ba win: 6
+I (30283) wifi_init: accept mbox: 6
+I (30283) wifi_init: tcpip mbox: 32
+I (30283) wifi_init: udp mbox: 6
+I (30283) wifi_init: tcp mbox: 6
+I (30283) wifi_init: tcp tx win: 5760
+I (30283) wifi_init: tcp rx win: 5760
+I (30283) wifi_init: tcp mss: 1440
+I (30283) wifi_init: WiFi IRAM OP enabled
+I (30284) wifi_init: WiFi RX IRAM OP enabled
+I (30292) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10
+W (30293) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration
+E (31033) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (32039) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (33041) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (35292) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (36292) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (38543) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (39543) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (41794) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (42794) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (45045) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (46046) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (48298) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (49298) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (51548) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (52549) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (54799) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (55801) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (58051) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (59051) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (61301) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (62301) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (64553) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (65553) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (67803) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+E (68803) i2c_bus: i2c_master_cmd_begin_with_conf failed, ret = 263
+qemu-system-xtensa: terminating on signal 15 from pid 9190 (timeout)
