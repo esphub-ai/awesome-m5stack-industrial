@@ -48,4 +48,8 @@ idf_component_register(
 
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error)
+
+    # AsyncWebServer includes Arduino WiFi.h, which exposes ESP-IDF Wi-Fi types.
+    idf_component_get_property(webserver esp32async__espasyncwebserver COMPONENT_LIB)
+    target_link_libraries(${webserver} PRIVATE idf::esp_wifi)
 endif()
