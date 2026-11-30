@@ -27,6 +27,27 @@ index a491d78..893cfa8 100644
      }
  }
  
+diff --git a/powerhub/main/hal/components/hal_ezdata.cpp b/powerhub/main/hal/components/hal_ezdata.cpp
+index 812c181..1afb522 100644
+--- a/powerhub/main/hal/components/hal_ezdata.cpp
++++ b/powerhub/main/hal/components/hal_ezdata.cpp
+@@ -6,6 +6,7 @@
+ #include <set>
+ #include <WiFi.h>
+ #include <Arduino.h>
++#include <cstring>
+ #include <ArduinoJson.h>
+ #include <HTTPClient.h>
+ #include <WiFiClientSecure.h>
+@@ -778,7 +779,7 @@ static bool _check_output_changed()
+                     channel_cfg[dev_vm].timerMode == 0) {  // 历史开关状态为0且历史模式为0, 并且开关状态变化
+                     channel_cfg[dev_vm].timerMode = 1;
+                 }
+-                if (power_name == "485/CAN" && current_state) {
++                if (std::strcmp(power_name, "485/CAN") == 0 && current_state) {
+                     GetHAL()->setBusConfig(output_voltage, current_limit, true, power_direction);
+                 }
+                 ws_send_json(DEVICE_MODIFY_DATA, power_name);
 diff --git a/powerhub/main/hal/components/hal_poster.cpp b/powerhub/main/hal/components/hal_poster.cpp
 index 71f9d23..2fbf015 100644
 --- a/powerhub/main/hal/components/hal_poster.cpp
