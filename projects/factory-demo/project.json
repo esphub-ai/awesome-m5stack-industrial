@@ -1,7 +1,7 @@
 {
   "id": "c38b75c9-5eda-4800-8b12-2a0e422ed820",
   "name": "VAMeter Factory Demo",
-  "description": "Run the original M5Stack VAMeter firmware with real-time voltage, current, and power monitoring, live waveform recording, CSV file browser, and web configuration.",
+  "description": "EspHub port of m5stack/VAMeter-Firmware (commit 5e8f847b) for M5Stack VAMeter. Run the original M5Stack VAMeter firmware with real-time voltage, current, and power monitoring, live waveform recording, CSV file browser, and web configuration.",
   "boards": [
     "m5stack/vameter"
   ],
