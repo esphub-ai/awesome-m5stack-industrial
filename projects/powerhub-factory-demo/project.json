@@ -1,7 +1,7 @@
 {
   "id": "10aaf17f-f4e4-4f07-a65f-a762706df15e",
   "name": "PowerHub Factory Demo",
-  "description": "M5Stack PowerHub's original UserDemo with local web and BluFi setup, EzData monitoring, and remote control of power outputs.",
+  "description": "EspHub port of m5stack/M5PowerHub-UserDemo (commit b85316bd) for M5Stack PowerHub. M5Stack PowerHub's original UserDemo with local web and BluFi setup, EzData monitoring, and remote control of power outputs.",
   "boards": [
     "m5stack/powerhub"
   ],
